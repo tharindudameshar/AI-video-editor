@@ -1,0 +1,26 @@
+# Signal fusion weights (must sum to ~1.0 for intuitive tuning)
+audio_weight: 0.45
+motion_weight: 0.55
+
+# Analysis sampling
+audio_sample_rate: 16000
+motion_fps: 1
+motion_scale_width: 480
+smooth_window_sec: 2.5
+
+# Peak detection (scipy.signal.find_peaks)
+# Tuned for ~20 clips on ~20 min match footage (next videos only)
+min_distance_sec: 45
+prominence: 0.08
+
+# Clip windows
+pre_roll_sec: 4
+post_roll_sec: 12
+min_clip_sec: 8
+max_clip_sec: 45
+max_clips: 20
+
+# Export
+prefer_stream_copy: true
+reencode_preset: veryfast
+reencode_crf: 23
